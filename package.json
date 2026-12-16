@@ -8,7 +8,7 @@
     "dev": "nodemon --watch index.js"
   },
   "engines": {
-      "node": "20.14.0"
+    "node": "20.14.0"
   },
   "keywords": [
     "ytmusic",
@@ -30,6 +30,6 @@
     "nodemon": "^3.1.14",
     "pg": "^8.23.1",
     "redis": "^6.2.0",
-    "ytmusic-api": "5.3.1"
+    "ytmusic-api": "^6.0.0"
   }
 }
