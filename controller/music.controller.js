@@ -36,6 +36,7 @@ const searchMusic = async (req, res) => {
 };
 
 const getSongInfo = async (req, res) => {
+  console.log(req.params.id)
     try{
         const song = await ytmusic.getSong(req.params.id)
         res.status(200).json(song)
