@@ -1,4 +1,4 @@
-const pool = require("../config/db")
+// const pool = require("../config/db")
 
 // controllers/musicController.js
 const YTMusic = require('ytmusic-api'); // Replace with your actual import/initialization
@@ -201,14 +201,14 @@ const getLyrics = async (req, res) => {
   }
 };
 
-const createPlaylist = async (req, res) => {
-  try{
-    pool.query(`INSERT`)
+// const createPlaylist = async (req, res) => {
+//   try{
+//     pool.query(`INSERT`)
 
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-}
+//   } catch (error) {
+//     res.status(500).json({ error: error.message });
+//   }
+// }
 
 module.exports = {
   searchMusic,
