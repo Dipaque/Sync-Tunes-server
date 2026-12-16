@@ -36,12 +36,17 @@ const searchMusic = async (req, res) => {
 };
 
 const getSongInfo = async (req, res) => {
-  console.log(req.params.id)
-    try{
+  try{
+        console.log(req.params.id)
         const song = await ytmusic.getSong(req.params.id)
         res.status(200).json(song)
     }catch(error){
-        res.status(500).json({ error: error.message });
+      console.error("[YTMusic] Failed:", {
+        videoId: req.params.id,
+        message: error.message,
+        stack: error.stack
+    });
+      res.status(500).json({ error: error.message });
     }
 }
 
