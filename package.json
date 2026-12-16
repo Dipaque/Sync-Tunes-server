@@ -7,6 +7,9 @@
     "start": "nodemon index.js",
     "dev": "nodemon --watch index.js"
   },
+  "engines": {
+      "node": "20.14.0"
+  },
   "keywords": [
     "ytmusic",
     "firebase",
