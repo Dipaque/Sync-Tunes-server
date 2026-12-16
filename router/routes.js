@@ -1,12 +1,12 @@
-import express from "express";
+const express = require("express");
 
 // Import routes
-import libraryRoutes from './routes/userActivity.route.js';
-import musicRoutes from './routes/music.route.js'
+const libraryRoutes = require("./routes/userActivity.route.js");
+const musicRoutes = require("./routes/music.route.js");
 
 const router = express.Router()
 router.use("/library", libraryRoutes)
 router.use("/music", musicRoutes)
 
 
-export default router;
+module.exports =  router ;

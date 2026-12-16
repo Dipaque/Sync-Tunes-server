@@ -1,6 +1,6 @@
-import redisClientWrapper from '../redis/index.js'; // Adjust path if needed
+const redisClientWrapper = require('../redis/index.js'); // Adjust path if needed
 
-export const cacheRoute = async (req, res, next) => {
+const cacheRoute = async (req, res, next) => {
   const key = req.originalUrl;
   
   try {
@@ -32,3 +32,5 @@ export const cacheRoute = async (req, res, next) => {
     next(); 
   }
 };
+
+module.exports = {cacheRoute}

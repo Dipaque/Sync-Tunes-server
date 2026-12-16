@@ -1,18 +1,23 @@
 // routes/playlist.js
-import express from 'express';
-import admin from 'firebase-admin';
-import dotenv from "dotenv";
+const admin = require("firebase-admin");
+require("dotenv").config(); // config env
 
-import YTMusic from 'ytmusic-api'; // Replace with your actual import/initialization
-
-// config env
-dotenv.config();
+const YTMusic = require("ytmusic-api"); // Replace with your actual import/initialization
 
 // Initialize YT Music
 const ytmusic = new YTMusic();
-await ytmusic.initialize({
-  cookies: process.env.YTMUSIC_COOKIES
-});
+const initializeYTMusic = async () => {
+  try {
+  await ytmusic.initialize({
+      cookies: process.env.YTMUSIC_COOKIES
+      });
+    console.log("YTMusic initialized successfully");
+  } catch (error) {
+    console.error("YTMusic initialization failed:", error);
+  }
+};
+
+initializeYTMusic();
 
 // 1. Like/Unlike Artist, Album, or Playlist (Passing only ID)
 const likeEntity = async (req, res) => {
@@ -136,4 +141,4 @@ const getLibrary = async (req, res) => {
   }
 };
 
-export { likeEntity, getLikedSongs, getLibrary };
+module.exports = { likeEntity, getLikedSongs, getLibrary };

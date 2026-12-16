@@ -2,8 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.1.0] - 2026-08-10
+## [1.1.1] - 2026-12-16
+### Changes
+- Migrated from es6 to node.js 
 
+## [1.1.0] - 2026-08-10
 ### Added
 - **Unified Library Endpoint (`/api/library/all`)**: Added a new endpoint to serve a user's liked songs, artists, albums, and playlists in a single optimized payload.
 - **Dynamic Like Controller (`/api/library/like-entity`)**: Implemented an entity-agnostic endpoint that accepts an ID and Type, automatically queries `ytmusic-api` for the required metadata, and stores it in the correct Firestore array.

@@ -1,6 +1,14 @@
-import express from "express"
-import { likeEntity, getLikedSongs, getLibrary } from "../../controller/userActivity.controller.js";
-import { getMyRooms } from "../../controller/jam.controller.js";
+const express = require("express");
+
+const {
+  likeEntity,
+  getLikedSongs,
+  getLibrary,
+} = require("../../controller/userActivity.controller.js");
+
+const {
+  getMyRooms,
+} = require("../../controller/jam.controller.js");
 
 const router = express.Router();
 
@@ -12,5 +20,5 @@ router.post('/all', getLibrary);
 // Rooms Route
 router.post('/my-rooms', getMyRooms);
 
-export default router;
+module.exports = router;
 

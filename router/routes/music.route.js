@@ -1,13 +1,13 @@
 // routes/musicRoutes.js
-import  express from 'express';
+const  express = require('express');
 const router = express.Router();
 
 // Import Middlewares
-import { authenticate } from '../../middlewares/auth.middleware.js';
-import { cacheRoute } from '../../middlewares/cache.middleware.js';
+const { authenticate } =  require('../../middlewares/auth.middleware.js');
+const { cacheRoute } =  require('../../middlewares/cache.middleware.js');
 
 // Import Controllers
-import {
+const {
   searchMusic,
   getArtist,
   getAlbum,
@@ -15,8 +15,8 @@ import {
   getHome,
   getPlaylist,
   getLyrics,
-  getSongInfo
-} from '../../controller/music.controller.js';
+  getSongInfo,
+} =  require('../../controller/music.controller.js');
 
 // Apply middlewares to all routes in this file (cleaner than adding to each line)
 router.use(authenticate);
@@ -32,4 +32,4 @@ router.get('/playlist/:id', getPlaylist);
 router.get('/lyrics/:id', getLyrics);
 router.get('/song/:id', getSongInfo);
 
-export default router;
+module.exports = router;

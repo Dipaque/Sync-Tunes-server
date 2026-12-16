@@ -1,5 +1,5 @@
 // middlewares/authMiddleware.js
-import admin from 'firebase-admin';
+const admin = require('firebase-admin');
 
 const authenticate = async (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -17,4 +17,4 @@ const authenticate = async (req, res, next) => {
   }
 };
 
-export { authenticate };
+module.exports = { authenticate };

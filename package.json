@@ -1,29 +1,32 @@
 {
-    "name": "sync-tunes-backend",
-    "version": "1.0.0",
-    "description": "Secure, cached YouTube Music API wrapper with Firebase Auth",
-    "main": "index.js",
-    "type": "module",
-    "scripts": {
-        "start": "nodemon index.js",
-        "dev": "nodemon --watch index.js"
-    },
-    "keywords": [
-        "ytmusic",
-        "firebase",
-        "api",
-        "cache"
-    ],
-    "author": "",
-    "license": "ISC",
-    "dependencies": {
-        "cors": "^2.8.5",
-        "dotenv": "^17.4.2",
-        "express": "^4.19.0",
-        "firebase-admin": "^12.1.0",
-        "node-cache": "^5.1.2",
-        "nodemon": "^3.1.14",
-        "redis": "^6.2.0",
-        "ytmusic-api": "5.3.1"
-    }
+  "name": "sync-tunes-backend",
+  "version": "1.1.1",
+  "description": "Secure, cached YouTube Music API wrapper with Firebase Auth",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js",
+    "dev": "nodemon --watch index.js"
+  },
+  "keywords": [
+    "ytmusic",
+    "firebase",
+    "api",
+    "cache"
+  ],
+  "author": "deepak",
+  "license": "ISC",
+  "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "@supabase/server": "^1.10.0",
+    "axios": "^1.19.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.2",
+    "firebase-admin": "^12.1.0",
+    "node-cache": "^5.1.2",
+    "nodemon": "^3.1.14",
+    "pg": "^8.23.1",
+    "redis": "^6.2.0",
+    "ytmusic-api": "5.3.1"
+  }
 }

@@ -1,4 +1,4 @@
-import admin from 'firebase-admin';
+const  admin = require('firebase-admin');
 
 // Fetch rooms where the logged-in user is the admin
 const getMyRooms = async (req, res) => {
@@ -28,4 +28,4 @@ const getMyRooms = async (req, res) => {
   }
 };
 
-export { getMyRooms };
+module.exports = { getMyRooms };

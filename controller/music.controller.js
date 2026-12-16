@@ -1,15 +1,27 @@
+const pool = require("../config/db")
+
 // controllers/musicController.js
-import YTMusic from 'ytmusic-api'; // Replace with your actual import/initialization
-import dotenv from "dotenv";
+const YTMusic = require('ytmusic-api'); // Replace with your actual import/initialization
+const dotenv = require("dotenv")
 
 // config env
 dotenv.config();
 
 // 3. Initialize YT Music
 const ytmusic = new YTMusic();
-await ytmusic.initialize({
-  cookies: process.env.YTMUSIC_COOKIES
-});
+
+const initializeYTMusic = async () => {
+    try {
+    await ytmusic.initialize({
+        cookies: process.env.YTMUSIC_COOKIES
+        });
+      console.log("YTMusic initialized successfully");
+    } catch (error) {
+      console.error("YTMusic initialization failed:", error);
+    }
+  };
+  
+  initializeYTMusic();
 
 const searchMusic = async (req, res) => {
   try {
@@ -37,6 +49,7 @@ const getArtist = async (req, res) => {
     const artist = await ytmusic.getArtist(req.params.id);
     res.json(artist);
   } catch (error) {
+    console.log(error);
     res.status(500).json({ error: error.message });
   }
 };
@@ -188,7 +201,16 @@ const getLyrics = async (req, res) => {
   }
 };
 
-export  {
+const createPlaylist = async (req, res) => {
+  try{
+    pool.query(`INSERT`)
+
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+}
+
+module.exports = {
   searchMusic,
   getArtist,
   getAlbum,
@@ -196,5 +218,6 @@ export  {
   getHome,
   getPlaylist,
   getLyrics,
-  getSongInfo
+  getSongInfo,
+//   getStreamingUrl
 };
