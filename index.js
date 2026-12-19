@@ -1,48 +1,65 @@
+// 1. Load environment variables FIRST before any other imports
+require("dotenv").config();
+
 const express = require("express");
 const cors = require("cors");
 const admin = require("firebase-admin");
 
-// const { initDB } = require("./config/db.js")
+// Config & Clients
+const { initDB } = require("./config/db.js");
+const redisClient = require("./redis/index.js");
+const ytmusic = require("./config/ytmusic.js");
 
-require("dotenv").config(); // config env
+// Routes
+const apiRoutes = require("./router/routes.js");
 
-// Import files
-const redisClient = require('./redis/index.js');
-const apiRoutes = require('./router/routes.js');
-
-// 1. Initialize Firebase Admin
-const serviceAccount = JSON.parse(
-  process.env.FIREBASE_SERVICE_ACCOUNT
-);
+// Initialize Firebase Admin
+const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 
 admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
+  credential: admin.credential.cert(serviceAccount),
 });
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Mount all API routes to a global prefix like /api
-app.use('/api', apiRoutes);
+// Mount all API routes
+app.use("/api", apiRoutes);
 
-const Router = express.Router();
-
-Router.route("/")
-
-const startServer = async() => {
+const startServer = async () => {
   const PORT = process.env.PORT || 5000;
 
-  app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-  });
-  // connect redis
-redisClient.connectClient();
+  try {
+    // 1. Connect Postgres FIRST (required by both routes and BullMQ worker)
+    await initDB();
 
-// connect supabase DB
-// await initDB();
-}
+    // 2. Connect Redis (non-fatal if Redis is temporarily down in local dev)
+    try {
+      await redisClient.connectClient();
+    } catch (redisErr) {
+      console.warn("⚠️ Redis connection failed (continuing without L1 cache):", redisErr.message);
+    }
 
-startServer()
+    // 3. Start BullMQ worker ONLY after DB is ready
+    if (process.env.REDIS_URL) {
+      require("./workers/artistSync.worker.js");
+      console.log("✅ Artist sync BullMQ worker started");
+    } else {
+      console.warn("⚠️ REDIS_URL missing in .env — BullMQ worker disabled");
+    }
 
+    // 4. Optional: pre-warm YTMusic in background so first request is fast
+    ytmusic.getClient().catch(() => {});
 
+    // 5. Start accepting HTTP traffic last
+    app.listen(PORT, () => {
+      console.log(`🚀 Server running on http://localhost:${PORT}`);
+    });
+  } catch (err) {
+    console.error("❌ Failed to start server:", err);
+    process.exit(1);
+  }
+};
+
+startServer();

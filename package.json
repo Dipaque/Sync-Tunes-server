@@ -1,10 +1,11 @@
 {
   "name": "sync-tunes-backend",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Secure, cached YouTube Music API wrapper with Firebase Auth",
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js",
+    "worker": "node workers/artistSync.worker.js",
     "dev": "nodemon --watch index.js"
   },
   "engines": {
@@ -22,10 +23,12 @@
     "@distube/ytdl-core": "^4.16.12",
     "@supabase/server": "^1.10.0",
     "axios": "^1.19.0",
+    "bullmq": "^6.9.0",
     "cors": "^2.8.5",
     "dotenv": "^17.4.2",
     "express": "^4.22.2",
     "firebase-admin": "^12.1.0",
+    "ioredis": "^6.2.0",
     "node-cache": "^5.1.2",
     "nodemon": "^3.1.14",
     "pg": "^8.23.1",

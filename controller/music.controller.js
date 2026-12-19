@@ -1,27 +1,17 @@
-// const pool = require("../config/db")
+// controller/music.controller.js
+const {
+  getArtistOverview,
+  getArtistPaginatedResource,
+} = require("../service/artist.service");
 
-// controllers/musicController.js
-const YTMusic = require('ytmusic-api'); // Replace with your actual import/initialization
+const ytmusic = require("../config/ytmusic");
+
 const dotenv = require("dotenv")
 
 // config env
 dotenv.config();
 
 // 3. Initialize YT Music
-const ytmusic = new YTMusic();
-
-const initializeYTMusic = async () => {
-    try {
-    await ytmusic.initialize({
-        cookies: process.env.YTMUSIC_COOKIES
-        });
-      console.log("YTMusic initialized successfully");
-    } catch (error) {
-      console.error("YTMusic initialization failed:", error);
-    }
-  };
-  
-  initializeYTMusic();
 
 const searchMusic = async (req, res) => {
   try {
@@ -50,13 +40,54 @@ const getSongInfo = async (req, res) => {
     }
 }
 
+/**
+ * GET /music/artist/:id?limit=20
+ * Returns artist metadata + first page of songs & albums.
+ */
 const getArtist = async (req, res) => {
   try {
-    const artist = await ytmusic.getArtist(req.params.id);
-    res.json(artist);
-  } catch (error) {
-    console.log(error);
-    res.status(500).json({ error: error.message });
+    const { id } = req.params;
+    const { limit } = req.query;
+
+    const data = await getArtistOverview(id, limit);
+    return res.status(200).json(data);
+  } catch (err) {
+    console.error("[MusicController] getArtist error:", err);
+    return res.status(500).json({ error: "Failed to fetch artist details" });
+  }
+};
+
+/**
+ * GET /music/artist/:id/songs?cursor=...&limit=20
+ * Returns cursor-paginated artist songs.
+ */
+const getArtistSongs = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { cursor, limit } = req.query;
+
+    const data = await getArtistPaginatedResource(id, "songs", { cursor, limit });
+    return res.status(200).json(data);
+  } catch (err) {
+    console.error("[MusicController] getArtistSongs error:", err);
+    return res.status(500).json({ error: "Failed to fetch artist songs" });
+  }
+};
+
+/**
+ * GET /music/artist/:id/albums?cursor=...&limit=20
+ * Returns cursor-paginated artist albums.
+ */
+const getArtistAlbums = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { cursor, limit } = req.query;
+
+    const data = await getArtistPaginatedResource(id, "albums", { cursor, limit });
+    return res.status(200).json(data);
+  } catch (err) {
+    console.error("[MusicController] getArtistAlbums error:", err);
+    return res.status(500).json({ error: "Failed to fetch artist albums" });
   }
 };
 
@@ -200,7 +231,7 @@ const getPlaylist = async (req, res) => {
 
 const getLyrics = async (req, res) => {
   try {
-    const lyrics = await ytmusic.getLyrics(req.params.id);
+    const lyrics = await ytmusic.getTimedLyrics(req.params.id);
     res.json(lyrics);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -225,5 +256,8 @@ module.exports = {
   getPlaylist,
   getLyrics,
   getSongInfo,
+  getArtist,
+  getArtistSongs,
+  getArtistAlbums,
 //   getStreamingUrl
 };

@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-20
+### Added
+- Added new api get fetch artist's albums and songs
+- Added DB integration using supabase
+- Add BullMQ worker to run background job to store artist songs in DB
+
+### Improvements
+- Changed yt-music into a singleton instance and single initialization
+
 ## [1.1.1] - 2026-12-16
 ### Changes
 - Migrated from es6 to node.js 
