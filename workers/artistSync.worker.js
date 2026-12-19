@@ -4,7 +4,7 @@ const { ARTIST_SYNC_QUEUE, bullConnection } = require("../queues/artistSync.queu
 const {
   persistArtistToSupabase,
   refreshArtistFromYtMusic,
-} = require("../services/artist.service");
+} = require("../service/artist.service");
 
 let workerInstance = null;
 
