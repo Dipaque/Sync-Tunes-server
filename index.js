@@ -23,6 +23,8 @@ admin.initializeApp({
 });
 
 const app = express();
+
+app.use(express.json({ limit: "250kb" }));
 app.use(cors());
 app.use(express.json());
 

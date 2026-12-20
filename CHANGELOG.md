@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.0] - 2026-12-20
+### Added
+- Added api's to store and get playlist
+- Added cloud bucket to store playlist thumbnail images
+
 ## [1.2.1] - 2026-12-20
 ### Changes
 - Moved worker process to main thread with lower concurrency and gracefull shutdown
