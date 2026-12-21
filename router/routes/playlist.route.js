@@ -12,6 +12,8 @@ const {
   getAllPlaylists,
   getSinglePlaylist,
   deletePlaylist,
+  updatePlaylist,
+  removeSongFromPlaylist,
 } = require("../../controller/playlist.controller.js");
 
 // Require auth for all playlist operations
@@ -23,5 +25,7 @@ router.get("/", getAllPlaylists);
 router.get("/:id", getSinglePlaylist);
 router.post("/:id/songs", addSongToPlaylist);
 router.delete("/:id", deletePlaylist);
+router.patch("/:id", updatePlaylist);
+router.delete("/:id/songs/:songId", removeSongFromPlaylist);
 
 module.exports = router;

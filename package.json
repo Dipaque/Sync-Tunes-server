@@ -1,6 +1,6 @@
 {
   "name": "sync-tunes-backend",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Secure, cached YouTube Music API wrapper with Firebase Auth",
   "main": "index.js",
   "scripts": {

@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.0] - 2026-12-21
+### Improvements
+- Added edit feature and remove single song feature in custom playlists
+
 ## [1.3.0] - 2026-12-20
 ### Added
 - Added api's to store and get playlist

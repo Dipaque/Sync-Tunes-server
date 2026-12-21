@@ -333,10 +333,149 @@ const deletePlaylist = async ({ userId, playlistId }) => {
   return rows[0];
 };
 
+/**
+ * 6. Updates a playlist's name and/or custom thumbnail.
+ */
+const updatePlaylist = async ({
+  userId,
+  playlistId,
+  playlistName,
+  thumbnail,
+  removeThumbnail = false,
+}) => {
+  const db = getDB();
+
+  // Verify playlist exists and belongs to the user
+  const { rows: existingRows } = await db.query(
+    `
+      SELECT id, name, thumbnail, songs
+      FROM playlists
+      WHERE id = $1 AND user_id = $2 AND status = TRUE
+      LIMIT 1
+    `,
+    [playlistId, userId]
+  );
+
+  const existing = existingRows[0];
+  if (!existing) {
+    const err = new Error("Playlist not found.");
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const nextName =
+    typeof playlistName === "string" && playlistName.trim()
+      ? playlistName.trim()
+      : existing.name;
+
+  // Validate new thumbnail upfront before touching storage/DB
+  if (thumbnail) {
+    parseThumbnailDataUrl(thumbnail);
+  }
+
+  let nextStoragePath = existing.thumbnail;
+
+  if (thumbnail) {
+    const uploadedPath = await uploadPlaylistThumbnail(
+      userId,
+      playlistId,
+      thumbnail
+    );
+
+    // Clean up previous file if extension changed (e.g. .png -> .jpg)
+    if (existing.thumbnail && existing.thumbnail !== uploadedPath) {
+      supabase.storage
+        .from(THUMBNAIL_BUCKET)
+        .remove([existing.thumbnail])
+        .catch(() => {});
+    }
+
+    nextStoragePath = uploadedPath;
+  } else if (removeThumbnail) {
+    if (existing.thumbnail) {
+      supabase.storage
+        .from(THUMBNAIL_BUCKET)
+        .remove([existing.thumbnail])
+        .catch(() => {});
+    }
+    nextStoragePath = null;
+  }
+
+  const { rows: updatedRows } = await db.query(
+    `
+      UPDATE playlists
+      SET name = $1, thumbnail = $2, updated_at = NOW()
+      WHERE id = $3 AND user_id = $4 AND status = TRUE
+      RETURNING id, user_id, name, thumbnail, songs, status, created_at, updated_at
+    `,
+    [nextName, nextStoragePath, playlistId, userId]
+  );
+
+  const updated = updatedRows[0];
+  return {
+    ...updated,
+    thumbnail: await signSingleThumbnail(updated.thumbnail),
+  };
+};
+
+/**
+ * 7. Removes a single song from an active user playlist by song ID.
+ */
+const removeSongFromPlaylist = async ({ userId, playlistId, songId }) => {
+  const db = getDB();
+
+  if (!songId) {
+    const err = new Error("Song ID is required.");
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const { rows } = await db.query(
+    `
+      UPDATE playlists
+      SET
+        songs = COALESCE(
+          (
+            SELECT jsonb_agg(elem ORDER BY ord)
+            FROM jsonb_array_elements(songs) WITH ORDINALITY AS t(elem, ord)
+            WHERE elem->>'id' <> $1
+          ),
+          '[]'::jsonb
+        ),
+        updated_at = NOW()
+      WHERE
+        id = $2
+        AND user_id = $3
+        AND status = TRUE
+        AND EXISTS (
+          SELECT 1
+          FROM jsonb_array_elements(songs) AS e
+          WHERE e->>'id' = $1
+        )
+      RETURNING id, user_id, name, thumbnail, songs, status, created_at, updated_at
+    `,
+    [String(songId), playlistId, userId]
+  );
+
+  if (!rows[0]) {
+    const err = new Error("Playlist or song not found.");
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const updated = rows[0];
+  return {
+    ...updated,
+    thumbnail: await signSingleThumbnail(updated.thumbnail),
+  };
+};
+
 module.exports = {
   createPlaylist,
   addSongToPlaylist,
   getUserPlaylists,
   getPlaylistById,
   deletePlaylist,
+  updatePlaylist,
+  removeSongFromPlaylist,
 };

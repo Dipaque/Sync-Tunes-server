@@ -145,10 +145,83 @@ const deletePlaylist = async (req, res) => {
   }
 };
 
+/**
+ * PATCH /api/library/playlists/:id
+ * Renames a playlist and/or updates or removes its custom thumbnail.
+ */
+const updatePlaylist = async (req, res) => {
+    try {
+      const userId = getUserId(req);
+      const { id: playlistId } = req.params;
+  
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      if (!UUID_REGEX.test(playlistId)) {
+        return res.status(400).json({ message: "Invalid playlist ID" });
+      }
+  
+      const { playlistName, name, thumbnail, removeThumbnail } = req.body;
+  
+      const playlist = await playlistService.updatePlaylist({
+        userId,
+        playlistId,
+        playlistName: playlistName || name,
+        thumbnail: thumbnail || null,
+        removeThumbnail: Boolean(removeThumbnail),
+      });
+  
+      return res.status(200).json({
+        message: "Playlist updated successfully",
+        playlist,
+      });
+    } catch (err) {
+      console.error("[PlaylistController] updatePlaylist error:", err);
+      return res
+        .status(err.statusCode || 500)
+        .json({ message: err.message || "Failed to update playlist" });
+    }
+  };
+
+  /**
+ * DELETE /api/library/playlists/:id/songs/:songId
+ * Removes an individual song from a user-owned playlist.
+ */
+const removeSongFromPlaylist = async (req, res) => {
+    try {
+      const userId = getUserId(req);
+      const { id: playlistId, songId } = req.params;
+  
+      if (!userId) return res.status(401).json({ message: "Unauthorized" });
+      if (!UUID_REGEX.test(playlistId)) {
+        return res.status(400).json({ message: "Invalid playlist ID" });
+      }
+      if (!songId) {
+        return res.status(400).json({ message: "Invalid song ID" });
+      }
+  
+      const playlist = await playlistService.removeSongFromPlaylist({
+        userId,
+        playlistId,
+        songId,
+      });
+  
+      return res.status(200).json({
+        message: "Song removed from playlist",
+        playlist,
+      });
+    } catch (err) {
+      console.error("[PlaylistController] removeSongFromPlaylist error:", err);
+      return res
+        .status(err.statusCode || 500)
+        .json({ message: err.message || "Failed to remove song from playlist" });
+    }
+  };
+
 module.exports = {
   createPlaylist,
   addSongToPlaylist,
   getAllPlaylists,
   getSinglePlaylist,
   deletePlaylist,
+  updatePlaylist,
+  removeSongFromPlaylist,
 };
