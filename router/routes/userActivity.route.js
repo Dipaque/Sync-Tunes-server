@@ -9,8 +9,12 @@ const {
 const {
   getMyRooms,
 } = require("../../controller/jam.controller.js");
+const { authenticate } = require("../../middlewares/auth.middleware.js");
 
 const router = express.Router();
+
+// Apply middlewares to all routes in this file
+router.use(authenticate);
 
 // Library Routes
 router.post('/like-entity', likeEntity);

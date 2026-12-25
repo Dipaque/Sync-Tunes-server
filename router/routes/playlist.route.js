@@ -4,6 +4,7 @@ const router = express.Router();
 
 // Middlewares
 const { authenticate } = require("../../middlewares/auth.middleware.js");
+const { cacheRoute } = require("../../middlewares/cache.middleware.js");
 
 // Controllers
 const {
@@ -18,6 +19,7 @@ const {
 
 // Require auth for all playlist operations
 router.use(authenticate);
+router.use(cacheRoute);
 
 // Routes (mount under `/library/playlists`)
 router.post("/", createPlaylist);

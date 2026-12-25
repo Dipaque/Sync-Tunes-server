@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.1] - 2026-12-25
+### Improvements
+- Added redis route cache to playlist route
+- Added auth cache to user activity route 
+
 ## [1.4.0] - 2026-12-21
 ### Improvements
 - Added edit feature and remove single song feature in custom playlists
