@@ -7,7 +7,7 @@ const UUID_REGEX =
 /**
  * Extracts authenticated user ID set by `authenticate` middleware (Firebase UID / user ID).
  */
-const getUserId = (req) => req.user?.uid || req.user?.id || req.user?.user_id;
+const getUserId = (req) => req.user?.uid || req.user?.id || req.user?.user_id || req?.headers?.user_id;
 
 /**
  * POST /api/library/playlists

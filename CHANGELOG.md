@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.4.2] - 2026-12-25
+### Fixed
+- Removed cache for post api in playlists
+- Extracted user_id from the headers
+
 ## [1.4.1] - 2026-12-25
 ### Improvements
 - Added redis route cache to playlist route

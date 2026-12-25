@@ -22,18 +22,17 @@ const {
 
 // Apply middlewares to all routes in this file
 router.use(authenticate);
-router.use(cacheRoute);
 
 // Define Routes
-router.get("/search", searchMusic);
-router.get("/artist/:id", getArtist);
-router.get("/artist/:id/songs", getArtistSongs);
-router.get("/artist/:id/albums", getArtistAlbums);
-router.get("/album/:id", getAlbum);
+router.get("/search", cacheRoute, searchMusic);
+router.get("/artist/:id",cacheRoute, getArtist);
+router.get("/artist/:id/songs",cacheRoute, getArtistSongs);
+router.get("/artist/:id/albums",cacheRoute, getArtistAlbums);
+router.get("/album/:id",cacheRoute, getAlbum);
 router.get("/song/:id/up-next", getUpNext);
-router.get("/home", getHome);
-router.get("/playlist/:id", getPlaylist);
-router.get("/lyrics/:id", getLyrics);
-router.get("/song/:id", getSongInfo);
+router.get("/home",cacheRoute, getHome);
+router.get("/playlist/:id",cacheRoute, getPlaylist);
+router.get("/lyrics/:id",cacheRoute, getLyrics);
+router.get("/song/:id",cacheRoute, getSongInfo);
 
 module.exports = router;
